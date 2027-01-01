@@ -151,10 +151,11 @@ a {
     <h1>Create Account</h1>
     <p>Welcome to ClassTrack</p>
 
-    <input type="text" placeholder="College Roll Number">
-    <input type="password" placeholder="Create Password">
-    <input type="password" placeholder="Create 6-digit PIN" maxlength="6" inputmode="numeric">
-    <input type="password" placeholder="Confirm PIN" maxlength="6" inputmode="numeric">
+    <input type="text" id="roll" placeholder="College Roll Number">
+<input type="password" id="password" placeholder="Create Password">
+<input type="password" id="pin" placeholder="Create 6-digit PIN" maxlength="6" inputmode="numeric">
+<input type="password" id="confirmPin" placeholder="Confirm PIN" maxlength="6" inputmode="numeric">
+
 
     <input type="text" id="fullName" placeholder="Enter your full name">
 
@@ -171,55 +172,85 @@ a {
   <button onclick="registerUser()">Register</button>
     <p><a href="index.html">Back to Login</a></p>
 </div>
-  <script>
+<script>
+  let uploadedPhotoBase64 = "";
 
-function registerUser() {
-    const inputs = document.querySelectorAll("input");
+  function previewPhoto(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
 
-    const roll = inputs[0].value.trim().toUpperCase();
-    const password = inputs[1].value;
-    const pin = inputs[2].value;
-    const confirmPin = inputs[3].value;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      uploadedPhotoBase64 = e.target.result;
+      const preview = document.getElementById("photoPreview");
+      if (preview) preview.src = uploadedPhotoBase64;
+    };
+    reader.readAsDataURL(file);
+  }
 
-    if (!roll || !password || !pin || !confirmPin) {
-        alert("Please fill all details!");
-        return;
+  function registerUser() {
+    const rollEl = document.getElementById("roll");
+    const nameEl = document.getElementById("fullName");
+    const genderEl = document.getElementById("gender");
+    const passEl = document.getElementById("password");
+    const pinEl = document.getElementById("pin");
+    const confirmEl = document.getElementById("confirmPin");
+
+    // Guard in case an ID is missing or renamed
+    if (!rollEl || !pinEl || !confirmEl || !passEl) {
+      alert("Form setup error: missing input IDs. Check your HTML.");
+      return;
     }
 
-    if (!/^\d{6}$/.test(pin)) {
-        alert("PIN must contain exactly 6 digits!");
-        return;
+    const roll = rollEl.value.trim().toUpperCase();
+    const fullName = nameEl ? nameEl.value.trim() : "";
+    const gender = genderEl ? genderEl.value : "";
+    const password = passEl.value;
+
+    // Strip accidental spaces/invisible chars from mobile keyboards or autofill
+    const pin = pinEl.value.replace(/\D/g, "");
+    const confirmPin = confirmEl.value.replace(/\D/g, "");
+    pinEl.value = pin;
+    confirmEl.value = confirmPin;
+
+    if (!roll || !password || !pin || !confirmPin) {
+      alert("Please fill all details!");
+      return;
+    }
+
+    if (pin.length !== 6) {
+      alert(`PIN must contain exactly 6 digits! (Got ${pin.length})`);
+      return;
     }
 
     if (pin !== confirmPin) {
-        alert("PINs do not match!");
-        return;
+      alert("PINs do not match!");
+      return;
     }
 
     const key = "classtrack_" + roll;
-
     if (localStorage.getItem(key)) {
-        alert("This roll number is already registered!");
-        return;
+      alert("This roll number is already registered!");
+      return;
     }
 
-    // Demo only: never store real passwords or PINs this way.
-    localStorage.setItem(key, JSON.stringify({
-        pin: pin
-    }));
+    // Demo only: do not store real passwords/PINs in localStorage for production.
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        roll,
+        fullName,
+        gender,
+        pin,
+        photo: uploadedPhotoBase64,
+      })
+    );
 
     alert("Registration successful!");
     window.location.href = "index.html";
-}
-function previewPhoto(event) {
-    const file = event.target.files[0];
+  }
+</script>
 
-    if (file) {
-        document.getElementById("photoPreview").src =
-            URL.createObjectURL(file);
-    }
-}
-  </script>
   <div class="founder-credit">
     Founder: Varma · Created with help of AI
   </div>
