@@ -6,44 +6,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #000000;
-            margin: 0;
-            padding: 25px;
-        }
+        * {
+    box-sizing: border-box;
+}
 
-        .container {
-            max-width: 380px;
-            margin: 60px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 18px;
-            text-align: center;
-        }
+body {
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at top left, #263b55, transparent 45%),
+        linear-gradient(145deg, #080d17, #101827, #080b12);
+    color: white;
+    margin: 0;
+    padding: 25px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        h1 {
-            color: #176b45;
-        }
+.container {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 26px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    text-align: center;
+}
 
-        input, button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 15px;
-            box-sizing: border-box;
-            border-radius: 8px;
-            font-size: 16px;
-        }
+h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
 
-        input {
-            border: 1px solid #ccc;
-        }
+p {
+    color: #aebbd0;
+    margin-bottom: 25px;
+}
 
-        button {
-            background: #000000;
-            color: hwb(168 90% 0%);
-            border: none;
-        }
+input {
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #aebbd0;
+}
+
+input:focus {
+    border-color: #62d9b0;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #36c99b, #168b75);
+    color: #071711;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+a {
+    color: #62d9b0;
+    text-decoration: none;
+    font-weight: bold;
+}
+   .founder-credit {
+    position: fixed;
+    bottom: 8px;
+    right: 12px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.3px;
+   }
     </style>
 </head>
 
@@ -58,11 +107,44 @@
 
     <input type="password" placeholder="Enter PIN">
 
-    <button>Login</button>
+    <button onclick="loginUser()">Login</button>
 
 <p>New student? <a href="register.html">Register here</a>.</p>
 
 </div>
+<script>
 
+function loginUser() {
+    const inputs = document.querySelectorAll("input");
+
+    const roll = inputs[0].value.trim().toUpperCase();
+    const pin = inputs[1].value;
+
+    if (!roll || !pin) {
+        alert("Enter roll number and PIN!");
+        return;
+    }
+
+    const account = localStorage.getItem("classtrack_" + roll);
+
+    if (!account) {
+        alert("Account not found. Please register!");
+        return;
+    }
+
+    const user = JSON.parse(account);
+
+    if (user.pin === pin) {
+        localStorage.setItem("activeRoll", roll);
+window.location.href = "dashboard.html";
+    } else {
+        alert("Incorrect PIN!");
+    }
+}
+
+</script>
+  <div class="founder-credit">
+    Founder: Varma · Created with help of AI
+  </div>
 </body>
 </html>

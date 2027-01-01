@@ -4,119 +4,257 @@
 <head>
     <title>ClassTrack Dashboard</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f7f4;
-            margin: 0;
-            padding: 18px;
-        }
+        
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
-        .container {
-            max-width: 430px;
-            margin: auto;
-            background: white;
-            padding: 20px;
-            border-radius: 18px;
-        }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #0b0f14;
+        color: #f1f5f9;
+        margin: 0;
+        padding: 18px;
+    }
 
-        h1 { color: #176b45; }
+    .container {
+        max-width: 430px;
+        margin: auto;
+        background: #151b23;
+        padding: 20px;
+        border: 1px solid #26313d;
+        border-radius: 20px;
+    }
 
-        .month {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 20px 0;
-        }
+    h1 {
+        color: #4ade80;
+    }
 
-        button {
-            border: none;
-            padding: 10px 5px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+    .month {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0;
+    }
 
-        .calendar {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-        }
+    .month h3 {
+        color: #f8fafc;
+    }
 
-        .day {
-            text-align: center;
-            font-size: 12px;
-            color: #777;
-        }
+    button {
+        border: none;
+        padding: 10px 5px;
+        border-radius: 9px;
+        cursor: pointer;
+    }
 
-        .date {
-            background: #f2f7f4;
-            min-height: 45px;
-            font-size: 14px;
-        }
+    .month button {
+        background: #26313d;
+        color: white;
+        font-size: 17px;
+    }
 
-        .present { background: #dcfce7; color: #15803d; }
-        .absent { background: #fee2e2; color: #dc2626; }
-        .holiday { background: #fef3c7; color: #b45309; }
+    .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
 
-        .stats {
-            background: #f2f7f4;
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 20px;
-            text-align: center;
-        }
+    .day {
+        text-align: center;
+        font-size: 12px;
+        color: #94a3b8;
+        padding: 8px 0;
+    }
 
-        .legend {
-            margin-top: 20px;
-            font-size: 14px;
-            line-height: 2;
-        }
+    .date {
+        background: #222c38;
+        color: #e2e8f0;
+        min-height: 48px;
+        font-size: 14px;
+        border: 1px solid #303c49;
+    }
 
-        .overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: #0008;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+    .date:active {
+        transform: scale(0.95);
+    }
 
-        .popup {
-            background: white;
-            padding: 25px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 300px;
-            text-align: center;
-        }
+    .present {
+        background: #123c2b;
+        color: #4ade80;
+        border-color: #23764a;
+    }
 
-        .choice {
-            width: 100%;
-            margin-top: 12px;
-            color: white;
-            font-size: 16px;
-        }
+    .absent {
+        background: #451e27;
+        color: #fb7185;
+        border-color: #813443;
+    }
 
-        .p { background: #16a34a; }
-        .a { background: #dc2626; }
-        .h { background: #d97706; }
-        .close { background: #ddd; width: 100%; margin-top: 15px; }
+    .holiday {
+        background: #493516;
+        color: #fbbf24;
+        border-color: #806022;
+    }
 
-        .logout {
-            background: #176b45;
-            color: white;
-            margin-top: 20px;
-            width: 100%;
-        }
+    .stats {
+        background: #202a35;
+        padding: 18px;
+        border: 1px solid #303c49;
+        border-radius: 14px;
+        margin-top: 22px;
+        text-align: center;
+    }
+
+    .stats h1 {
+        font-size: 38px;
+    }
+
+    .stats p {
+        color: #aab6c5;
+        font-size: 12px;
+    }
+
+    .legend {
+        margin-top: 20px;
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.8);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .popup {
+        background: #1b2530;
+        color: white;
+        padding: 25px;
+        border: 1px solid #354454;
+        border-radius: 18px;
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .choice {
+        width: 100%;
+        margin-top: 12px;
+        color: white;
+        font-size: 16px;
+        padding: 13px;
+    }
+
+    .p { background: #15803d; }
+    .a { background: #be123c; }
+    .h { background: #b7791f; }
+
+    .close {
+        background: #354454;
+        color: white;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .logout {
+        background: #26313d;
+        color: white;
+        margin-top: 20px;
+        width: 100%;
+        padding: 13px;
+    }
+      
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.report-card {
+    background: #26313d;
+    padding: 12px 6px;
+    border-radius: 12px;
+}
+
+.report-card h4 {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.report-card h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.report-card p {
+    color: #aab6c5;
+    font-size: 11px;
+}
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #202a35;
+    border: 1px solid #303c49;
+    padding: 12px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #176b45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.profile-info small {
+    color: #94a3b8;
+    display: block;
+    font-size: 11px;
+}
+
+.profile-info strong {
+    color: white;
+    font-size: 14px;
+}
+      .founder-credit {
+    position: fixed;
+    bottom: 8px;
+    right: 12px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.3px;
+      }
+</style>
+  
     </style>
 </head>
 
 <body>
 
 <div class="container">
+<div class="profile-section">
+    <div class="profile-avatar">👤</div>
 
+    <div class="profile-info">
+        <small>STUDENT PROFILE</small>
+        <strong id="profileRoll">Student</strong>
+    </div>
+</div>
     <h1>ClassTrack</h1>
     <p>Your personal attendance calendar</p>
 
@@ -128,11 +266,27 @@
 
     <div class="calendar" id="calendar"></div>
 
-    <div class="stats">
-        <h3>My Attendance</h3>
-        <h1 id="percentage">0%</h1>
-        <p id="details">Present: 0 | Absent: 0 | Holidays: 0</p>
+    
+<div class="stats">
+    <h3>My Attendance</h3>
+
+    <div class="report-grid">
+        <div class="report-card">
+            <h4>Overall Attendance</h4>
+            <h1 id="overallPercentage">0%</h1>
+            <p id="overallDetails">Present: 0 | Absent: 0</p>
+        </div>
+
+        <div class="report-card">
+            <h4>Monthly Attendance</h4>
+            <h1 id="percentage">0%</h1>
+            <p id="details">Present: 0 | Absent: 0</p>
+        </div>
     </div>
+
+    <p id="holidayDetails">Holidays: 0</p>
+</div>
+
 
     <div class="legend">
         🟢 Present<br>
@@ -219,21 +373,42 @@ function renderCalendar() {
         if (status === "absent") symbol = "🔴";
         if (status === "holiday") symbol = "🟡";
 
-        calendar.innerHTML += `
-            <button class="date ${status}"
-                onclick="openPopup('${key}')">
-                ${day}<br>${symbol}
-            </button>`;
-    }
+        const isFuture = new Date(year, month, day) > new Date();
 
+calendar.innerHTML += `
+    <button
+        class="date ${status}"
+        onclick="openPopup('${key}')">
+        ${day}<br>${symbol}
+    </button>`;
+    }
     updateStats(data);
 }
 
-function openPopup(date) {
+  function openPopup(date) {
     selectedDate = date;
+
+    const today = new Date();
+    const todayKey =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    const isFuture = date > todayKey;
+
     document.getElementById("selectedDate").textContent = date;
+
+    document.querySelector(".p").style.display =
+        isFuture ? "none" : "block";
+
+    document.querySelector(".a").style.display =
+        isFuture ? "none" : "block";
+
+    document.querySelector(".h").style.display = "block";
+
     document.getElementById("overlay").style.display = "flex";
-}
+    }
+
 
 function closePopup() {
     document.getElementById("overlay").style.display = "none";
@@ -249,25 +424,58 @@ function saveStatus(status) {
     renderCalendar();
 }
 
-function updateStats(data) {
-    let present = 0;
-    let absent = 0;
-    let holiday = 0;
 
-    Object.values(data).forEach(status => {
-        if (status === "present") present++;
-        if (status === "absent") absent++;
-        if (status === "holiday") holiday++;
+
+function updateStats(data) {
+    const year = currentDate.getFullYear();
+    const month = String(currentDate.getMonth() + 1).padStart(2, "0");
+
+    let overallPresent = 0;
+    let overallAbsent = 0;
+    let overallHoliday = 0;
+
+    let monthlyPresent = 0;
+    let monthlyAbsent = 0;
+    let monthlyHoliday = 0;
+
+    Object.entries(data).forEach(([date, status]) => {
+        if (status === "present") overallPresent++;
+        if (status === "absent") overallAbsent++;
+        if (status === "holiday") overallHoliday++;
+
+        if (date.startsWith(`${year}-${month}-`)) {
+            if (status === "present") monthlyPresent++;
+            if (status === "absent") monthlyAbsent++;
+            if (status === "holiday") monthlyHoliday++;
+        }
     });
 
-    const total = present + absent;
-    const percentage = total ? Math.round((present / total) * 100) : 0;
+    const overallWorking = overallPresent + overallAbsent;
+    const monthlyWorking = monthlyPresent + monthlyAbsent;
 
-    document.getElementById("percentage").textContent = percentage + "%";
+    const overallPercent = overallWorking
+        ? Math.round(overallPresent / overallWorking * 100) : 0;
+
+    const monthlyPercent = monthlyWorking
+        ? Math.round(monthlyPresent / monthlyWorking * 100) : 0;
+
+    document.getElementById("overallPercentage").textContent =
+        overallPercent + "%";
+
+    document.getElementById("overallDetails").textContent =
+        `Present: ${overallPresent} | Absent: ${overallAbsent}`;
+
+    document.getElementById("percentage").textContent =
+        monthlyPercent + "%";
 
     document.getElementById("details").textContent =
-        `Present: ${present} | Absent: ${absent} | Holidays: ${holiday}`;
+        `Present: ${monthlyPresent} | Absent: ${monthlyAbsent}`;
+
+    document.getElementById("holidayDetails").textContent =
+        `Overall holidays: ${overallHoliday} | This month: ${monthlyHoliday}`;
 }
+
+
 
 function changeMonth(amount) {
     currentDate.setMonth(currentDate.getMonth() + amount);
@@ -281,6 +489,8 @@ function logout() {
 
 renderCalendar();
 </script>
-
+<div class="founder-credit">
+    Founder: Varma · Created with help of AI
+</div>
 </body>
 </html>

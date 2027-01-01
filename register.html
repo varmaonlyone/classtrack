@@ -5,38 +5,149 @@
     <title>ClassTrack - Register</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #000000;
-            padding: 25px;
-        }
-        .container {
-            max-width: 380px;
-            margin: 40px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 18px;
-            text-align: center;
-        }
-        h1 { color: #176b45; }
-        input, button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 15px;
-            box-sizing: border-box;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-        input { border: 1px solid #ccc; }
-        button {
-            background: #000000;
-            color: hwb(168 90% 0%);
-            border: none;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at top left, #263b55, transparent 45%),
+        linear-gradient(145deg, #080d17, #101827, #080b12);
+    color: white;
+    margin: 0;
+    padding: 25px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 390px;
+    padding: 30px 24px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 26px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+p {
+    color: #aebbd0;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    margin-top: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #aebbd0;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #62d9b0;
+}
+
+select option {
+    background: #172333;
+    color: white;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-top: 18px;
+    color: #dce7f5;
+    font-size: 14px;
+}
+
+input[type="file"] {
+    padding: 12px;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #36c99b, #168b75);
+    color: #071711;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+a {
+    color: #62d9b0;
+    text-decoration: none;
+    font-weight: bold;
+}
+    .profile-upload {
+    text-align: center;
+    margin: 0 auto 25px;
+}
+
+.profile-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #36c99b;
+    background: rgba(255,255,255,0.1);
+}
+
+.profile-upload label {
+    text-align: center;
+    color: #62d9b0;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.profile-upload input {
+    display: none;
+}
+    .founder-credit {
+    position: fixed;
+    bottom: 8px;
+    right: 12px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.3px;
+    }
     </style>
 </head>
 <body>
 <div class="container">
+  <div class="profile-upload">
+    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+         class="profile-preview" id="photoPreview">
+
+    <label for="profilePhoto">📷 Upload Profile Photo</label>
+    <input type="file" id="profilePhoto" accept="image/*"
+           onchange="previewPhoto(event)">
+  </div>
     <h1>Create Account</h1>
     <p>Welcome to ClassTrack</p>
 
@@ -47,8 +158,8 @@
 
     <input type="text" id="fullName" placeholder="Enter your full name">
 
-<label>Profile Picture</label>
-<input type="file" id="profilePhoto" accept="image/*">
+
+
 
 <select id="gender">
     <option value="">Select Gender</option>
@@ -100,7 +211,17 @@ function registerUser() {
     alert("Registration successful!");
     window.location.href = "index.html";
 }
+function previewPhoto(event) {
+    const file = event.target.files[0];
 
+    if (file) {
+        document.getElementById("photoPreview").src =
+            URL.createObjectURL(file);
+    }
+}
   </script>
+  <div class="founder-credit">
+    Founder: Varma · Created with help of AI
+  </div>
 </body>
 </html>
