@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ClassTrack - Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #000000;
+            padding: 25px;
+        }
+        .container {
+            max-width: 380px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+        }
+        h1 { color: #176b45; }
+        input, button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            box-sizing: border-box;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        input { border: 1px solid #ccc; }
+        button {
+            background: #000000;
+            color: hwb(168 90% 0%);
+            border: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Create Account</h1>
+    <p>Welcome to ClassTrack</p>
+
+    <input type="text" placeholder="College Roll Number">
+    <input type="password" placeholder="Create Password">
+    <input type="password" placeholder="Create 4-digit PIN" maxlength="4" inputmode="numeric">
+    <input type="password" placeholder="Confirm PIN" maxlength="4" inputmode="numeric">
+
+    <input type="text" id="fullName" placeholder="Enter your full name">
+
+<label>Profile Picture</label>
+<input type="file" id="profilePhoto" accept="image/*">
+
+<select id="gender">
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+    <option value="Prefer not to say">Prefer not to say</option>
+</select>
+  <button onclick="registerUser()">Register</button>
+    <p><a href="index.html">Back to Login</a></p>
+</div>
+  <script>
+
+function registerUser() {
+    const inputs = document.querySelectorAll("input");
+
+    const roll = inputs[0].value.trim().toUpperCase();
+    const password = inputs[1].value;
+    const pin = inputs[2].value;
+    const confirmPin = inputs[3].value;
+
+    if (!roll || !password || !pin || !confirmPin) {
+        alert("Please fill all details!");
+        return;
+    }
+
+    if (!/^\d{4}$/.test(pin)) {
+        alert("PIN must contain exactly 4 digits!");
+        return;
+    }
+
+    if (pin !== confirmPin) {
+        alert("PINs do not match!");
+        return;
+    }
+
+    const key = "classtrack_" + roll;
+
+    if (localStorage.getItem(key)) {
+        alert("This roll number is already registered!");
+        return;
+    }
+
+    // Demo only: never store real passwords or PINs this way.
+    localStorage.setItem(key, JSON.stringify({
+        pin: pin
+    }));
+
+    alert("Registration successful!");
+    window.location.href = "index.html";
+}
+
+  </script>
+</body>
+</html>

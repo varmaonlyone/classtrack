@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ClassTrack Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f7f4;
+            margin: 0;
+            padding: 18px;
+        }
+
+        .container {
+            max-width: 430px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+        }
+
+        h1 { color: #176b45; }
+
+        .month {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        button {
+            border: none;
+            padding: 10px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .day {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .date {
+            background: #f2f7f4;
+            min-height: 45px;
+            font-size: 14px;
+        }
+
+        .present { background: #dcfce7; color: #15803d; }
+        .absent { background: #fee2e2; color: #dc2626; }
+        .holiday { background: #fef3c7; color: #b45309; }
+
+        .stats {
+            background: #f2f7f4;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .legend {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .popup {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .choice {
+            width: 100%;
+            margin-top: 12px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .p { background: #16a34a; }
+        .a { background: #dc2626; }
+        .h { background: #d97706; }
+        .close { background: #ddd; width: 100%; margin-top: 15px; }
+
+        .logout {
+            background: #176b45;
+            color: white;
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ClassTrack</h1>
+    <p>Your personal attendance calendar</p>
+
+    <div class="month">
+        <button onclick="changeMonth(-1)">❮</button>
+        <h3 id="monthName"></h3>
+        <button onclick="changeMonth(1)">❯</button>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+
+    <div class="stats">
+        <h3>My Attendance</h3>
+        <h1 id="percentage">0%</h1>
+        <p id="details">Present: 0 | Absent: 0 | Holidays: 0</p>
+    </div>
+
+    <div class="legend">
+        🟢 Present<br>
+        🔴 Absent<br>
+        🟡 Holiday
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="popup">
+        <h3 id="selectedDate"></h3>
+        <p>Select attendance</p>
+
+        <button class="choice p" onclick="saveStatus('present')">
+            🟢 Present
+        </button>
+
+        <button class="choice a" onclick="saveStatus('absent')">
+            🔴 Absent
+        </button>
+
+        <button class="choice h" onclick="saveStatus('holiday')">
+            🟡 Holiday
+        </button>
+
+        <button class="close" onclick="closePopup()">Cancel</button>
+    </div>
+</div>
+
+<script>
+const roll = localStorage.getItem("activeRoll");
+
+if (!roll) {
+    alert("Please login first!");
+    window.location.href = "index.html";
+}
+
+let currentDate = new Date();
+let selectedDate = "";
+
+function storageKey() {
+    return "attendance_" + roll;
+}
+
+function getAttendance() {
+    return JSON.parse(localStorage.getItem(storageKey()) || "{}");
+}
+
+function renderCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    document.getElementById("monthName").textContent =
+        currentDate.toLocaleString("en", {
+            month: "long",
+            year: "numeric"
+        });
+
+    const calendar = document.getElementById("calendar");
+    calendar.innerHTML = "";
+
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day => {
+        calendar.innerHTML += `<div class="day">${day}</div>`;
+    });
+
+    for (let i = 0; i < firstDay; i++) {
+        calendar.innerHTML += "<div></div>";
+    }
+
+    const data = getAttendance();
+
+    for (let day = 1; day <= totalDays; day++) {
+        const key = `${year}-${String(month + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+        const status = data[key] || "";
+
+        let symbol = "";
+        if (status === "present") symbol = "🟢";
+        if (status === "absent") symbol = "🔴";
+        if (status === "holiday") symbol = "🟡";
+
+        calendar.innerHTML += `
+            <button class="date ${status}"
+                onclick="openPopup('${key}')">
+                ${day}<br>${symbol}
+            </button>`;
+    }
+
+    updateStats(data);
+}
+
+function openPopup(date) {
+    selectedDate = date;
+    document.getElementById("selectedDate").textContent = date;
+    document.getElementById("overlay").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("overlay").style.display = "none";
+}
+
+function saveStatus(status) {
+    const data = getAttendance();
+    data[selectedDate] = status;
+
+    localStorage.setItem(storageKey(), JSON.stringify(data));
+
+    closePopup();
+    renderCalendar();
+}
+
+function updateStats(data) {
+    let present = 0;
+    let absent = 0;
+    let holiday = 0;
+
+    Object.values(data).forEach(status => {
+        if (status === "present") present++;
+        if (status === "absent") absent++;
+        if (status === "holiday") holiday++;
+    });
+
+    const total = present + absent;
+    const percentage = total ? Math.round((present / total) * 100) : 0;
+
+    document.getElementById("percentage").textContent = percentage + "%";
+
+    document.getElementById("details").textContent =
+        `Present: ${present} | Absent: ${absent} | Holidays: ${holiday}`;
+}
+
+function changeMonth(amount) {
+    currentDate.setMonth(currentDate.getMonth() + amount);
+    renderCalendar();
+}
+
+function logout() {
+    localStorage.removeItem("activeRoll");
+    window.location.href = "index.html";
+}
+
+renderCalendar();
+</script>
+
+</body>
+</html>
