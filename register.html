@@ -186,10 +186,6 @@ function registerUser() {
         return;
     }
 
-    if (!/^\d{6}$/.test(pin)) {
-        alert("PIN must contain exactly 6 digits!");
-        return;
-    }
 
     if (pin !== confirmPin) {
         alert("PINs do not match!");
